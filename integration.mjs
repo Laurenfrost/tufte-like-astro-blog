@@ -17,7 +17,7 @@ const VIRTUAL_ID = 'virtual:astro-tufte/config';
 const RESOLVED_VIRTUAL_ID = '\0' + VIRTUAL_ID;
 
 /** @typedef {{ href: string, label: string }} NavItem */
-/** @typedef {{ name: string, url: string, description?: string }} LinkItem */
+/** @typedef {{ name: string, url: string, description?: string, dead?: boolean }} LinkItem */
 /** @typedef {{ href: string, label: string, icon?: 'github' | 'email' }} FooterLink */
 
 /** Site data surfaced to theme components through `virtual:astro-tufte/config`. */

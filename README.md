@@ -109,7 +109,11 @@ import Figure from '@laurenfrost/astro-tufte/components/Figure.astro';
 ```
 
 `Sidenote` `MarginNote` `Figure` `MarginFigure` `Blockquote` `Cite` `Fullwidth` `Ruby`
-`TableOfContents`。
+`TableOfContents` `FriendLinks`。
+
+`FriendLinks` 是 `/links` 页用的友链列表，也可以在自己的 MDX 页面里直接用：
+`<FriendLinks links={[{ name: '…', url: 'https://…' }]} />`。名字和地址排成两列，按给定的
+顺序列出；标了 `dead: true` 的站点仍留在原位，变灰、地址划掉、名字不再可点。
 
 文章 frontmatter 里写 `toc: true` 就会在正文上方渲染一个可折叠的目录（h2–h3），
 不需要自己引入 `TableOfContents`。

@@ -8,6 +8,8 @@ declare module 'virtual:astro-tufte/config' {
     name: string;
     url: string;
     description?: string;
+    /** The site is gone: its address is struck through and it isn't linked. */
+    dead?: boolean;
   }
 
   export interface FooterLink {

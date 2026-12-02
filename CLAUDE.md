@@ -31,7 +31,8 @@ enters this repo. `playground/` is a runnable example site used to develop and v
 ├── virtual.d.ts                   # virtual:astro-tufte/config 的类型声明
 ├── src/
 │   ├── components/                # Sidenote / MarginNote / Figure / MarginFigure /
-│   │                              #   Blockquote / Cite / Fullwidth / Ruby / Header / Footer
+│   │                              #   Blockquote / Cite / Fullwidth / Ruby / FriendLinks /
+│   │                              #   Header / Footer
 │   ├── layouts/BaseLayout.astro    # Tufte 栅格 + <head>
 │   ├── pages/                     # 被 injectRoute 注入的路由
 │   │   ├── index.astro
