@@ -27,6 +27,13 @@ export default defineConfig({
             'さらに日本語も同様に、適切な行間とフォント選択を行うことで、違う言語の混在が美しく調和するデザインを実現できます。',
           ],
         },
+        footer: {
+          links: [
+            { href: 'https://github.com/Laurenfrost/tufte-like-astro-blog', label: 'GitHub', icon: 'github' },
+            { href: 'mailto:hello@example.com', label: 'hello@example.com', icon: 'email' },
+          ],
+          copyright: ['Content licensed under CC BY 4.0.', '© 2026 Tufte Style Blog.'],
+        },
         text: {
           linksIntro: '这里是一些我喜欢的网站和朋友们的博客。',
         },

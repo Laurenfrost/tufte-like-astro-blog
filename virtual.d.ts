@@ -10,6 +10,13 @@ declare module 'virtual:astro-tufte/config' {
     description?: string;
   }
 
+  export interface FooterLink {
+    href: string;
+    label: string;
+    /** Glyph set before the label. */
+    icon?: 'github' | 'email';
+  }
+
   export interface TufteSite {
     title: string;
     tagline: string;
@@ -18,7 +25,7 @@ declare module 'virtual:astro-tufte/config' {
     locale: string;
     favicon: string;
     nav: NavItem[];
-    footer: { credit: boolean; copyright: string };
+    footer: { links: FooterLink[]; credit: boolean; copyright: string | string[] };
     home: { intro: string[] };
     links: LinkItem[];
     text: {

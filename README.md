@@ -33,6 +33,13 @@ export default defineConfig({
         title: '我的博客',
         tagline: '副标题',
         nav: [{ href: '/', label: 'HOME' }, { href: '/about', label: 'ABOUT' }],
+        footer: {
+          links: [
+            { href: 'https://github.com/you', label: 'GitHub', icon: 'github' },
+            { href: 'mailto:me@example.com', label: 'me@example.com', icon: 'email' },
+          ],
+          copyright: ['© 2026 我的博客.', '第二行'], // 数组的每一项各占一行
+        },
         links: [{ name: '友链', url: 'https://example.com' }],
       },
       images: { baseUrl: process.env.IMAGE_BASE_URL },

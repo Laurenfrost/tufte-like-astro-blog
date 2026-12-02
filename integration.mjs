@@ -18,6 +18,7 @@ const RESOLVED_VIRTUAL_ID = '\0' + VIRTUAL_ID;
 
 /** @typedef {{ href: string, label: string }} NavItem */
 /** @typedef {{ name: string, url: string, description?: string }} LinkItem */
+/** @typedef {{ href: string, label: string, icon?: 'github' | 'email' }} FooterLink */
 
 /** Site data surfaced to theme components through `virtual:astro-tufte/config`. */
 const DEFAULT_SITE = {
@@ -36,9 +37,19 @@ const DEFAULT_SITE = {
     { href: '/about', label: 'ABOUT' },
   ],
   footer: {
+    /**
+     * Profile / contact links set in a row above the copyright, e.g.
+     * `{ href: 'mailto:me@example.com', label: 'me@example.com', icon: 'email' }`.
+     * @type {FooterLink[]}
+     */
+    links: [],
     /** Show the "built with Astro / inspired by Tufte CSS" line. */
     credit: true,
-    /** Defaults to `© <year> <title>.` when empty. */
+    /**
+     * Defaults to `© <year> <title>.` when empty. An array is set one entry
+     * per line.
+     * @type {string | string[]}
+     */
     copyright: '',
   },
   home: {
