@@ -18,6 +18,8 @@ export const postSchema = z.object({
   /** Render a table of contents above the post body. */
   toc: z.boolean().default(false),
   categories: z.array(z.string()).optional(),
+  /** AI disclosure in your own words, shown under the post's title. */
+  ai: z.string().optional(),
 });
 
 /** Strips the trailing `/index.mdx` so a post's id is its directory name. */

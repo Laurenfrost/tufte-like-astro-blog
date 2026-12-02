@@ -39,6 +39,22 @@ const categoryHref = (name: string) => `/archive?category=${encodeURIComponent(n
         </>
       ))}
     </p>
+    {post.data.ai && (
+      <p class="post-ai">
+        <svg
+          class="post-ai-glyph"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linejoin="round"
+        >
+          <path d="M12 3.5l1.9 5.6 5.6 1.9-5.6 1.9L12 18.5l-1.9-5.6L4.5 11l5.6-1.9z M18.5 16.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z" />
+        </svg>
+        <span>{post.data.ai}</span>
+      </p>
+    )}
     {post.data.tags && (
       <div class="post-tags">
         {post.data.tags.map((tag: string) => <span class="post-tag">#{tag}</span>)}
@@ -74,6 +90,24 @@ const categoryHref = (name: string) => `/archive?category=${encodeURIComponent(n
   .post-meta {
     color: #666;
     margin: 0.5rem 0 0;
+  }
+
+  /* AI disclosure: a quiet line of its own under the date, led by a glyph. */
+  .post-ai {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.45em;
+    margin: 0.4rem 0 0;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: #888;
+  }
+
+  .post-ai-glyph {
+    flex: none;
+    width: 1.1em;
+    /* One line high, centred on the first line of text. */
+    height: 1.6em;
   }
 
   /* Each category opens the archive filtered to it. */
