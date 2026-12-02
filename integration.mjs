@@ -76,6 +76,12 @@ const DEFAULT_SITE = {
     recentPosts: 'Recent Posts',
     archiveTitle: '归档',
     archiveCount: '共 {count} 篇文章',
+    /** Count line on /archive?category=…; `{category}` and `{count}` are substituted. */
+    archiveCategoryCount: '「{category}」共 {count} 篇文章',
+    /** Heading of the archive's category index. */
+    categoriesTitle: 'Categories',
+    /** The index entry that clears the category filter. */
+    categoriesAll: '全部',
     linksTitle: '友链',
     linksIntro: '',
     contents: 'Contents',

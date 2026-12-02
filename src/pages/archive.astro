@@ -3,7 +3,27 @@ import { getCollection } from 'astro:content';
 import { site } from 'virtual:astro-tufte/config';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-const posts = await getCollection('posts', ({ data }) => !data.draft);
+// `?category=<name>` narrows the list, so the page renders per request.
+export const prerender = false;
+
+const allPosts = await getCollection('posts', ({ data }) => !data.draft);
+const category = Astro.url.searchParams.get('category');
+const posts = category
+  ? allPosts.filter(post => post.data.categories?.includes(category))
+  : allPosts;
+
+// Category index for the margin: every category with its post count, the
+// most used first.
+const counts = new Map<string, number>();
+for (const post of allPosts) {
+  for (const name of post.data.categories ?? []) {
+    counts.set(name, (counts.get(name) ?? 0) + 1);
+  }
+}
+const categories = [...counts].sort(
+  ([a, m], [b, n]) => n - m || a.localeCompare(b, site.locale)
+);
+const categoryHref = (name: string) => `/archive?category=${encodeURIComponent(name)}`;
 
 // Group posts by year
 const postsByYear = posts
@@ -16,28 +36,50 @@ const postsByYear = posts
   }, {} as Record<number, typeof posts>);
 
 const years = Object.keys(postsByYear).sort((a, b) => Number(b) - Number(a));
-const count = site.text.archiveCount.replace('{count}', String(posts.length));
+const count = (category ? site.text.archiveCategoryCount : site.text.archiveCount)
+  .replace('{category}', category ?? '')
+  .replace('{count}', String(posts.length));
 ---
 
-<BaseLayout title={site.text.archiveTitle} wide>
+<BaseLayout title={site.text.archiveTitle}>
   <h1>{site.text.archiveTitle}</h1>
   <p class="archive-count">{count}</p>
 
-  {years.map(year => (
-    <section class="archive-year">
-      <h2>{year}</h2>
-      <ul class="archive-list">
-        {postsByYear[Number(year)].map(post => (
+  <div class="archive">
+    {categories.length > 0 && (
+      <nav class="category-index" aria-label={site.text.categoriesTitle}>
+        <p class="category-index-title">{site.text.categoriesTitle}</p>
+        <ul>
           <li>
-            <time datetime={post.data.date.toISOString()}>
-              {post.data.date.toLocaleDateString(site.locale, { month: '2-digit', day: '2-digit' })}
-            </time>
-            <a href={`/posts/${post.id}`}>{post.data.title}</a>
+            <a href="/archive" aria-current={category ? undefined : 'page'}>{site.text.categoriesAll}</a>
+            <span class="category-count">{allPosts.length}</span>
           </li>
-        ))}
-      </ul>
-    </section>
-  ))}
+          {categories.map(([name, n]) => (
+            <li>
+              <a href={categoryHref(name)} aria-current={name === category ? 'page' : undefined}>{name}</a>
+              <span class="category-count">{n}</span>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )}
+
+    {years.map(year => (
+      <section class="archive-year">
+        <h2>{year}</h2>
+        <ul class="archive-list">
+          {postsByYear[Number(year)].map(post => (
+            <li>
+              <time datetime={post.data.date.toISOString()}>
+                {post.data.date.toLocaleDateString(site.locale, { month: '2-digit', day: '2-digit' })}
+              </time>
+              <a href={`/posts/${post.id}`}>{post.data.title}</a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
 </BaseLayout>
 
 <style>
@@ -79,5 +121,108 @@ const count = site.text.archiveCount.replace('{count}', String(posts.length));
 
   .archive-list a {
     color: inherit;
+  }
+
+  /* Holds the floated index, so a short filtered list can't let it run
+     down into the footer. */
+  .archive {
+    display: flow-root;
+  }
+
+  /* flow-root stops this margin collapsing into .archive-count's, which
+     would otherwise double the gap above the first year. */
+  .archive-year:first-of-type h2 {
+    margin-top: 0;
+  }
+
+  /* Category index. Phones: a wrapped run of names above the list. */
+  .category-index {
+    margin: 0 0 1.5rem;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: #888;
+  }
+
+  .category-index-title {
+    margin: 0 0 0.4rem;
+    font-family: var(--font-serif-italic);
+    font-style: italic;
+    font-size: 1rem;
+    color: #555;
+  }
+
+  /* Entries sit indented under their heading, by the same step as the
+     friend links (FriendLinks.astro): 1em here, 1.5em on wider screens. */
+  .category-index ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 1.25rem;
+    list-style: none;
+    padding: 0 0 0 1em;
+    margin: 0;
+  }
+
+  .category-index li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4em;
+  }
+
+  .category-index a {
+    color: #555;
+    text-decoration: none;
+  }
+
+  .category-index a:hover,
+  .category-index a[aria-current='page'] {
+    color: #111;
+    text-decoration: underline;
+    text-decoration-thickness: 0.05em;
+    text-underline-offset: 0.12em;
+  }
+
+  /* Lining figures: ET Book's old-style ones shrink a lone "1" or "3" to
+     the size of a superscript. */
+  .category-count {
+    font-family: "ET Book Lining", var(--font-serif);
+    color: #aaa;
+  }
+
+  /*
+   * Desktop: the index floats into the margin-note column, at the offsets
+   * MarginNote.astro uses, one category per line.
+   */
+  @media (min-width: 768px) {
+    .category-index {
+      float: right;
+      clear: right;
+      position: relative;
+      margin-right: -38%;
+      width: 33%;
+      margin-top: 0.4rem;
+    }
+
+    .category-index ul {
+      display: block;
+      padding-left: 1.5em;
+    }
+
+    .category-index li {
+      padding: 0.1rem 0;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .category-index {
+      margin-right: -42%;
+      width: 36%;
+    }
+  }
+
+  @media (min-width: 1400px) {
+    .category-index {
+      margin-right: -420px;
+      width: 380px;
+    }
   }
 </style>

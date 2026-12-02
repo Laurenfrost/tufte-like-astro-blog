@@ -90,7 +90,7 @@ export const collections = {
 | 路由 | 内容 |
 |------|------|
 | `/` | 站点介绍（`site.home.intro`）+ 文章列表 |
-| `/archive` | 按年份分组的归档 |
+| `/archive` | 按年份分组的归档；右侧栏是分类索引，`/archive?category=<名称>` 只列该分类（按需渲染） |
 | `/links` | 友链（`site.links`） |
 | `/posts/[...slug]` | 文章页 |
 

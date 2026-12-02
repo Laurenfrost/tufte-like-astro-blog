@@ -52,6 +52,9 @@ declare module 'virtual:astro-tufte/config' {
       recentPosts: string;
       archiveTitle: string;
       archiveCount: string;
+      archiveCategoryCount: string;
+      categoriesTitle: string;
+      categoriesAll: string;
       linksTitle: string;
       linksIntro: string;
       contents: string;
