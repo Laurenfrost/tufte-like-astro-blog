@@ -1,12 +1,27 @@
 ---
+/**
+ * An example of a page of your own: the standard column, with its margin
+ * column free for figures and notes, an italic title with a subtitle under
+ * it, and the body set with the same prose styles as a post.
+ */
 import BaseLayout from '@laurenfrost/astro-tufte/layouts/BaseLayout.astro';
+import MarginFigure from '@laurenfrost/astro-tufte/components/MarginFigure.astro';
 ---
 
-<BaseLayout title="关于" description="关于我" wide>
-  <h1>关于</h1>
+<BaseLayout title="About Me." description="关于我">
+  <h1>About Me.</h1>
+  <p class="page-subtitle">关于我</p>
 
-  <section class="about-content">
-    <h2>关于我</h2>
+  <div class="prose prose-lg max-w-none">
+    <MarginFigure
+      id="saint-jerome"
+      src="/images/durer-saint-jerome.jpg"
+      alt="Saint Jerome writing at his desk in his cell, a lion asleep at his feet"
+      caption="Saint Jerome in His Cell. 书房中的圣杰罗姆"
+      credit="Albrecht Dürer, 1511"
+      creditUrl="https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer,_Saint_Jerome_in_His_Cell,_1511,_NGA_6794.jpg"
+    />
+
     <p>
       这里是关于博主的自我介绍。你可以在这里写一些关于自己的信息，
       比如你的兴趣爱好、职业背景、或者为什么开始写博客。
@@ -16,6 +31,7 @@ import BaseLayout from '@laurenfrost/astro-tufte/layouts/BaseLayout.astro';
     <p>
       这个博客采用 Edward Tufte 的经典排版风格，追求清晰、优雅的信息呈现方式。
       Tufte 是一位信息设计领域的先驱，他的著作对数据可视化和信息设计产生了深远影响。
+      右侧这一栏和文章页的旁注栏是同一栏，自定义页面也能放旁注和配图。
     </p>
     <p>
       博客使用 <a href="https://astro.build/">Astro</a> 构建，
@@ -23,32 +39,8 @@ import BaseLayout from '@laurenfrost/astro-tufte/layouts/BaseLayout.astro';
     </p>
 
     <h2>联系方式</h2>
-    <ul class="contact-list">
-      <li>Email: your-email@example.com</li>
-      <li>GitHub: <a href="https://github.com/">@username</a></li>
-    </ul>
-  </section>
+    <p>
+      页脚里的链接由 <code>site.footer.links</code> 配置，支持 GitHub、邮箱等常见的联系方式。
+    </p>
+  </div>
 </BaseLayout>
-
-<style>
-  .about-content h2 {
-    margin-top: 2rem;
-  }
-
-  .about-content h2:first-child {
-    margin-top: 1rem;
-  }
-
-  .about-content p {
-    margin: 0.75rem 0;
-  }
-
-  .contact-list {
-    list-style: none;
-    padding: 0;
-  }
-
-  .contact-list li {
-    padding: 0.3rem 0;
-  }
-</style>

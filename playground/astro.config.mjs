@@ -36,14 +36,15 @@ export default defineConfig({
           copyrightIcon: 'cc',
         },
         text: {
-          linksIntro: '这里是一些我喜欢的网站和朋友们的博客。',
+          linksSubtitle: '朋有り、遠方より来たる、亦た楽しいからずや。',
+          linksIntro: '这里是一些我喜欢的网站和朋友们的博客。站点关停的朋友也留在名单上，只是地址划掉了。',
         },
         links: [
-          {
-            name: '示例友链',
-            url: 'https://example.com',
-            description: '这是一个示例友链的描述文字',
-          },
+          { name: 'Edward Tufte', url: 'https://www.edwardtufte.com/' },
+          { name: 'Tufte CSS', url: 'https://edwardtufte.github.io/tufte-css/' },
+          { name: '示例友链', url: 'https://example.com/blog/', description: '可选的 description 显示在名字下方。' },
+          { name: '已经关停的博客', url: 'https://gone.example.org/', dead: true },
+          { name: 'Astro', url: 'https://astro.build/' },
         ],
       },
       images: {
@@ -52,6 +53,10 @@ export default defineConfig({
         // Mode B (custom domain): e.g. "format=auto,quality=80"
         transformOptions: env.IMAGE_TRANSFORM_OPTIONS || undefined,
       },
+      // /links is src/pages/links.astro here, to show a page of your own built
+      // from the theme's parts (FriendLinks, MarginFigure) in place of the
+      // theme's route.
+      routes: { links: false },
     }),
   ],
 });
