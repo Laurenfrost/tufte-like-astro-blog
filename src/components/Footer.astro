@@ -151,10 +151,23 @@ const copyrightIcon = ICONS[site.footer.copyrightIcon] ?? ICONS.copyright;
 </footer>
 
 <style>
+  /*
+   * Margin figures and notes float into the margin column, and on a short
+   * page they can run longer than the text; the rule clears them so the
+   * footer starts below. Either way the line sits 3rem under what is above
+   * it. The rule is drawn on its bottom edge, 3rem of padding under its top.
+   * In normal flow its -3rem top margin cancels that padding against the
+   * article's 3rem bottom margin (BaseLayout), so the line lands where a
+   * plain 3rem-margin rule would. When clearance pushes it below a float,
+   * the margin no longer counts and the padding alone keeps the 3rem.
+   */
   .footer-divider {
+    clear: both;
+    height: 0;
     border: none;
-    border-top: 1px solid #ccc;
-    margin: 3rem 0 0;
+    border-bottom: 1px solid #ccc;
+    padding-top: 3rem;
+    margin: -3rem 0 0;
   }
 
   /* --glyph is the width of the icon column, --glyph-gap the space after it;

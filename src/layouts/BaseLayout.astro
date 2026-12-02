@@ -61,6 +61,9 @@ const pageTitle = title && title !== site.title ? `${title} - ${site.title}` : s
 
   .tufte-article {
     /* 默认：为 Sidenote 预留右侧空间 */
+    /* 与页脚的间距：和末尾元素的外边距折叠，取两者较大者；
+       Footer.astro 的分隔线再用 -3rem 抵消、用内边距补回，见那里的注释 */
+    margin-bottom: 3rem;
   }
 
   /* Small screens: 无 sidenote 空间 */
