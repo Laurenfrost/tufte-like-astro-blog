@@ -222,7 +222,8 @@ const copyrightIcon = ICONS[site.footer.copyrightIcon] ?? ICONS.copyright;
     margin: 0;
     display: flex;
     flex-wrap: wrap;
-    gap: 0 1.5rem;
+    /* Wrapped onto a second line, links keep the footer's row spacing. */
+    gap: 0.45rem 1.5rem;
   }
 
   /* Block-level, so the row is exactly one line high: an inline-flex link
