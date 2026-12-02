@@ -4,8 +4,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import FriendLinks from '../components/FriendLinks.astro';
 ---
 
-<BaseLayout title={site.text.linksTitle} wide>
+<BaseLayout title={site.text.linksTitle}>
   <h1>{site.text.linksTitle}</h1>
+  {site.text.linksSubtitle && <p class="page-subtitle">{site.text.linksSubtitle}</p>}
   {site.text.linksIntro && <p class="links-intro">{site.text.linksIntro}</p>}
 
   <FriendLinks links={site.links} />
@@ -13,7 +14,6 @@ import FriendLinks from '../components/FriendLinks.astro';
 
 <style>
   .links-intro {
-    color: #666;
-    margin-bottom: 2rem;
+    margin: 0;
   }
 </style>

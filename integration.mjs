@@ -88,6 +88,9 @@ const DEFAULT_SITE = {
     /** The index entry that clears the category filter. */
     categoriesAll: '全部',
     linksTitle: '友链',
+    /** Italic line under the /links title. */
+    linksSubtitle: '',
+    /** Paragraph above the friend links. */
     linksIntro: '',
     contents: 'Contents',
   },
