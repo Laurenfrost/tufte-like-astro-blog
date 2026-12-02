@@ -13,7 +13,7 @@ const hasMore = recentPosts.length < sortedPosts.length;
 
 <BaseLayout>
   {site.home.intro.length > 0 && (
-    <section>
+    <section class="intro">
       {site.home.intro.map((paragraph) => <p>{paragraph}</p>)}
     </section>
   )}
@@ -47,6 +47,7 @@ const hasMore = recentPosts.length < sortedPosts.length;
 
 <style>
   section {
+    --date-column: 0px;
     margin-bottom: 3rem;
   }
 
@@ -59,10 +60,12 @@ const hasMore = recentPosts.length < sortedPosts.length;
    * text column, the date apart in a narrow column of its own, whitespace --
    * not rules -- between entries. On wider screens the date column opens on
    * the left, and the list reaches as far into the margin-note column on the
-   * right, so titles and summaries keep the measure of body text.
+   * right, so titles and summaries keep the measure of body text. The intro
+   * reaches out by the same amount, so the two blocks share both edges.
    */
-  .recent-posts {
-    --date-column: 0px;
+  .intro,
+  .post-list {
+    margin-right: calc(-1 * var(--date-column));
   }
 
   /* "Recent Posts" at tufte-css's h2 size, like the page titles (theme.css). */
@@ -76,7 +79,9 @@ const hasMore = recentPosts.length < sortedPosts.length;
   .post-list {
     list-style: none;
     padding: 0;
-    margin: 0 calc(-1 * var(--date-column)) 0 0;
+    margin-top: 0;
+    margin-bottom: 0;
+    margin-left: 0;
   }
 
   .post-item {
@@ -139,7 +144,7 @@ const hasMore = recentPosts.length < sortedPosts.length;
   }
 
   @media (min-width: 768px) {
-    .recent-posts {
+    section {
       --date-column: 7.5rem;
     }
 
