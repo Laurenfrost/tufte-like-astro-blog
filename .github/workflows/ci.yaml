@@ -10,9 +10,11 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+# Deploying the playground is Cloudflare Workers Builds' job, not this
+# workflow's: the tufte-style-blog Worker builds master itself (see README).
 jobs:
   playground:
-    name: Build (and deploy) the playground
+    name: Build the playground
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -33,26 +35,3 @@ jobs:
           IMAGE_BASE_URL: ${{ vars.IMAGE_BASE_URL }}
           IMAGE_TRANSFORM_OPTIONS: ${{ vars.IMAGE_TRANSFORM_OPTIONS }}
         run: npm run build
-
-      # Deploying is optional: without credentials the job still passes, so
-      # forks and pull requests get the build check and nothing else.
-      - name: Check for Cloudflare credentials
-        id: creds
-        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-        run: |
-          if [ -n "$CLOUDFLARE_API_TOKEN" ]; then
-            echo "present=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "present=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::CLOUDFLARE_API_TOKEN is not set — skipping the demo deploy."
-          fi
-
-      - name: Deploy demo
-        if: steps.creds.outputs.present == 'true'
-        uses: cloudflare/wrangler-action@v4
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          workingDirectory: playground

@@ -198,9 +198,18 @@ npm run build
 改主题源码后 playground 会热更新。
 
 CI（`.github/workflows/ci.yaml`）在 push 和 PR 上构建 playground——它是本仓库里唯一的消费者，
-组件、路由、`exports` map 出问题都会在这里露出来。master 上如果配了 `CLOUDFLARE_API_TOKEN`
-和 `CLOUDFLARE_ACCOUNT_ID`，还会把 playground 部署成 demo 站；没配就只跑构建，不会失败。
+组件、路由、`exports` map 出问题都会在这里露出来。CI 只做构建检查，不部署；
 仓库变量 `IMAGE_BASE_URL` 指向 playground 自己的图床 Worker。
+
+playground 的 demo 站由 Cloudflare Workers Builds 部署：Worker `tufte-style-blog` 连着本仓库的
+`master`，每次推送都在仓库根目录执行 `npm run build`，再执行
+`npx wrangler deploy --config playground/wrangler.jsonc`；构建变量 `IMAGE_BASE_URL` 设为
+playground 图床 Worker（`tufte-style-blog-image`，R2 bucket `tufte-style-blog-test`）的地址。
+文章图片不会自动同步，playground 里新增或改动了文章图片，要自己传到这个 bucket：
+
+```bash
+rclone copy playground/content/posts/<slug> r2:tufte-style-blog-test/posts/<slug> --include "*.{jpg,jpeg,png,gif,webp,avif,svg}"
+```
 
 ```
 /
