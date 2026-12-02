@@ -41,6 +41,8 @@ export default defineConfig({
           copyright: ['© 2026 我的博客.', '第二行'], // 数组的每一项各占一行，各带一个版权图标
           copyrightIcon: 'cc', // 版权行图标：'copyright'（©，默认）或 'cc'
         },
+        // footer.links 的 icon 可选：github email x linkedin instagram youtube
+        // bilibili telegram rss website（website 是地球图标，可用于任意链接）
         links: [{ name: '友链', url: 'https://example.com' }],
       },
       images: { baseUrl: process.env.IMAGE_BASE_URL },

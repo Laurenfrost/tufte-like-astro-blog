@@ -12,11 +12,23 @@ declare module 'virtual:astro-tufte/config' {
     dead?: boolean;
   }
 
+  export type FooterIcon =
+    | 'github'
+    | 'email'
+    | 'x'
+    | 'linkedin'
+    | 'instagram'
+    | 'youtube'
+    | 'bilibili'
+    | 'telegram'
+    | 'rss'
+    | 'website';
+
   export interface FooterLink {
     href: string;
     label: string;
     /** Glyph set before the label. */
-    icon?: 'github' | 'email';
+    icon?: FooterIcon;
   }
 
   export interface TufteSite {
