@@ -36,7 +36,7 @@ const DEFAULT_SITE = {
   /** @type {NavItem[]} */
   nav: [
     { href: '/', label: 'HOME', icon: 'home' },
-    { href: '/archive', label: 'ARCHIVE', icon: 'book' },
+    { href: '/archive', label: 'POSTS', icon: 'book' },
     { href: '/links', label: 'FRIENDS', icon: 'link' },
     { href: '/about', label: 'ABOUT', icon: 'info' },
   ],
@@ -79,7 +79,7 @@ const DEFAULT_SITE = {
     recentPosts: 'Recent Posts',
     /** Link under the home page's list to the full archive. */
     morePosts: '更多文章',
-    archiveTitle: '归档',
+    archiveTitle: 'Posts',
     archiveCount: '共 {count} 篇文章',
     /** Count line on /archive?category=…; `{category}` and `{count}` are substituted. */
     archiveCategoryCount: '「{category}」共 {count} 篇文章',
@@ -87,7 +87,7 @@ const DEFAULT_SITE = {
     categoriesTitle: 'Categories',
     /** The index entry that clears the category filter. */
     categoriesAll: '全部',
-    linksTitle: '友链',
+    linksTitle: 'My Friends.',
     /** Italic line under the /links title. */
     linksSubtitle: '',
     /** Paragraph above the friend links. */
