@@ -59,10 +59,12 @@ function address(url: string) {
     display: grid;
     grid-template-columns: max-content 1fr;
     column-gap: 2.5em;
-    row-gap: 0.45rem;
+    row-gap: 1rem;
     list-style: none;
     padding: 0 0 0 1.5em;
-    margin: 2rem 0;
+    /* The bottom margin collapses into the footer rule's 3rem; it has to be
+       larger than that to open any extra room under the list. */
+    margin: 3rem 0 4.5rem;
   }
 
   .friend,
@@ -121,7 +123,7 @@ function address(url: string) {
   @media (max-width: 767px) {
     .friend-links {
       grid-template-columns: 1fr;
-      row-gap: 0.7rem;
+      row-gap: 1.25rem;
       padding-left: 1em;
     }
 
