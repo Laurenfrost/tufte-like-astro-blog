@@ -25,7 +25,13 @@ declare module 'virtual:astro-tufte/config' {
     locale: string;
     favicon: string;
     nav: NavItem[];
-    footer: { links: FooterLink[]; credit: boolean; copyright: string | string[] };
+    footer: {
+      links: FooterLink[];
+      credit: boolean;
+      copyright: string | string[];
+      /** Glyph before the copyright: '©' or the Creative Commons mark. */
+      copyrightIcon: 'copyright' | 'cc';
+    };
     home: { intro: string[] };
     links: LinkItem[];
     text: {

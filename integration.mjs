@@ -46,11 +46,17 @@ const DEFAULT_SITE = {
     /** Show the "built with Astro / inspired by Tufte CSS" line. */
     credit: true,
     /**
-     * Defaults to `© <year> <title>.` when empty. An array is set one entry
-     * per line.
+     * Defaults to `© <year> <title>.` when empty. An array gives each entry
+     * a row of its own, each led by the copyright glyph.
      * @type {string | string[]}
      */
     copyright: '',
+    /**
+     * Glyph before the copyright: '©', or the Creative Commons mark for
+     * CC-licensed sites.
+     * @type {'copyright' | 'cc'}
+     */
+    copyrightIcon: 'copyright',
   },
   home: {
     /**

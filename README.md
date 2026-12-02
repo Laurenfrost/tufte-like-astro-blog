@@ -35,10 +35,11 @@ export default defineConfig({
         nav: [{ href: '/', label: 'HOME' }, { href: '/about', label: 'ABOUT' }],
         footer: {
           links: [
-            { href: 'https://github.com/you', label: 'GitHub', icon: 'github' },
+            { href: 'https://github.com/you', label: 'you', icon: 'github' },
             { href: 'mailto:me@example.com', label: 'me@example.com', icon: 'email' },
           ],
-          copyright: ['© 2026 我的博客.', '第二行'], // 数组的每一项各占一行
+          copyright: ['© 2026 我的博客.', '第二行'], // 数组的每一项各占一行，各带一个版权图标
+          copyrightIcon: 'cc', // 版权行图标：'copyright'（©，默认）或 'cc'
         },
         links: [{ name: '友链', url: 'https://example.com' }],
       },

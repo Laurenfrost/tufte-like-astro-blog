@@ -5,23 +5,59 @@ const currentYear = new Date().getFullYear();
 const copyright = [site.footer.copyright].flat().filter(Boolean);
 if (copyright.length === 0) copyright.push(`© ${currentYear} ${site.title}.`);
 
-/** Glyphs for `footer.links[].icon`: GitHub's mark (Octicons) and a line envelope. */
+/**
+ * Footer glyphs. Every footer row leads with one, hung in a fixed-width
+ * column so that all of the text -- wrapped lines included -- starts on the
+ * same vertical. All are line drawings on a 24-unit canvas, sized to common
+ * keylines so they read as one size: circles 20 across, landscape shapes
+ * about 20 x 16. GitHub's is Feather's.
+ */
 const ICONS = {
   github: {
-    viewBox: '0 0 16 16',
-    fill: true,
-    d: 'M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z',
+    viewBox: '-0.25 -0.5 24 24',
+    d: 'M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22',
   },
   email: {
     viewBox: '0 0 24 24',
-    fill: false,
-    d: 'M3.5 6h17v12h-17z M3.5 6.5l8.5 6.5 8.5-6.5',
+    d: 'M2.5 5h19v14h-19z M2.5 5.5l9.5 7 9.5-7',
+  },
+  copyright: {
+    viewBox: '0 0 24 24',
+    d: 'M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20z M14.7 9.3a3.8 3.8 0 1 0 0 5.4',
+  },
+  cc: {
+    viewBox: '0 0 24 24',
+    d: 'M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20z M10.4 9.5a2.9 2.9 0 1 0 0 5 M16.6 9.5a2.9 2.9 0 1 0 0 5',
+  },
+  credit: {
+    viewBox: '0 0 24 24',
+    d: 'M7.5 6 2 12l5.5 6 M16.5 6l5.5 6-5.5 6 M14 4l-4 16',
   },
 };
+
+const copyrightIcon = ICONS[site.footer.copyrightIcon] ?? ICONS.copyright;
 ---
 
 <hr class="footer-divider" />
 <footer class="site-footer">
+  {copyright.map(line => (
+    <p class="footer-row copyright">
+      <span class="footer-glyph">
+        <svg
+          viewBox={copyrightIcon.viewBox}
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d={copyrightIcon.d} />
+        </svg>
+      </span>
+      <span>{line}</span>
+    </p>
+  ))}
   {site.footer.links.length > 0 && (
     <ul class="footer-links">
       {site.footer.links.map(link => {
@@ -34,20 +70,22 @@ const ICONS = {
               target={external ? '_blank' : undefined}
               rel={external ? 'noopener noreferrer' : undefined}
             >
-              {icon && (
-                <svg
-                  class="footer-icon"
-                  viewBox={icon.viewBox}
-                  aria-hidden="true"
-                  fill={icon.fill ? 'currentColor' : 'none'}
-                  stroke={icon.fill ? 'none' : 'currentColor'}
-                  stroke-width="1.6"
-                  stroke-linejoin="round"
-                >
-                  <path d={icon.d} />
-                </svg>
-              )}
-              {link.label}
+              <span class="footer-glyph">
+                {icon && (
+                  <svg
+                    viewBox={icon.viewBox}
+                    aria-hidden="true"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d={icon.d} />
+                  </svg>
+                )}
+              </span>
+              <span class="footer-label">{link.label}</span>
             </a>
           </li>
         );
@@ -55,14 +93,26 @@ const ICONS = {
     </ul>
   )}
   {site.footer.credit && (
-    <p class="credit">
-      使用 <a href="https://astro.build/" target="_blank" rel="noopener noreferrer">Astro</a> 构建，
-      灵感源自 <a href="https://edwardtufte.github.io/tufte-css/" target="_blank" rel="noopener noreferrer">Tufte CSS</a>
+    <p class="footer-row credit">
+      <span class="footer-glyph">
+        <svg
+          viewBox={ICONS.credit.viewBox}
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d={ICONS.credit.d} />
+        </svg>
+      </span>
+      <span>
+        使用 <a href="https://astro.build/" target="_blank" rel="noopener noreferrer">Astro</a> 构建，
+        灵感源自 <a href="https://edwardtufte.github.io/tufte-css/" target="_blank" rel="noopener noreferrer">Tufte CSS</a>
+      </span>
     </p>
   )}
-  <p class="copyright">
-    {copyright.map((line, i) => <>{i > 0 && <br />}{line}</>)}
-  </p>
 </footer>
 
 <style>
@@ -72,14 +122,15 @@ const ICONS = {
     margin: 3rem 0 0;
   }
 
+  /* --glyph is the width of the icon column, --glyph-gap the space after it;
+     every row's text starts at --glyph + --glyph-gap. */
   .site-footer {
+    --glyph: 1.1em;
+    --glyph-gap: 0.6em;
     padding: 1.5rem 0 2rem;
     font-size: 0.85rem;
+    line-height: 1.6;
     color: #666;
-  }
-
-  .site-footer p {
-    margin: 0.3rem 0;
   }
 
   .site-footer a {
@@ -90,30 +141,50 @@ const ICONS = {
     color: #111;
   }
 
+  .footer-row {
+    display: grid;
+    grid-template-columns: var(--glyph) 1fr;
+    column-gap: var(--glyph-gap);
+    align-items: start;
+    margin: 0 0 0.5rem;
+  }
+
+  /* Copyright entries are one group: keep them closer than separate rows. */
+  .copyright:has(+ .copyright) {
+    margin-bottom: 0.15rem;
+  }
+
+  /* One line high, so the glyph centres on the row's first line. */
+  .footer-glyph {
+    display: flex;
+    align-items: center;
+    width: var(--glyph);
+    height: 1.6em;
+  }
+
+  .footer-glyph svg {
+    width: 100%;
+    height: var(--glyph);
+  }
+
   .footer-links {
     list-style: none;
     padding: 0;
     margin: 0 0 0.5rem;
     display: flex;
     flex-wrap: wrap;
-    gap: 0.3rem 1.25rem;
+    gap: 0 1.5rem;
   }
 
   .footer-links a {
     display: inline-flex;
-    align-items: center;
-    gap: 0.35em;
+    align-items: flex-start;
+    gap: var(--glyph-gap);
     text-decoration: none;
   }
 
-  .footer-links a:hover {
+  .footer-links a:hover .footer-label {
     text-decoration: underline;
-  }
-
-  .footer-icon {
-    flex: none;
-    width: 1.1em;
-    height: 1.1em;
   }
 
   @media (max-width: 767px) {
