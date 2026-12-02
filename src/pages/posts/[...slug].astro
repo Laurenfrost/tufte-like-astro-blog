@@ -17,6 +17,7 @@ if (!post || post.data.draft) {
 }
 
 const { Content, headings } = await render(post);
+const categoryHref = (name: string) => `/archive?category=${encodeURIComponent(name)}`;
 ---
 
 <BaseLayout title={post.data.title} description={post.data.description} math={post.data.math}>
@@ -31,6 +32,12 @@ const { Content, headings } = await render(post);
           day: 'numeric',
         })}
       </time>
+      {post.data.categories?.map(name => (
+        <>
+          <span class="meta-sep" aria-hidden="true">·</span>
+          <a class="post-category" href={categoryHref(name)}>{name}</a>
+        </>
+      ))}
     </p>
     {post.data.tags && (
       <div class="post-tags">
@@ -67,6 +74,24 @@ const { Content, headings } = await render(post);
   .post-meta {
     color: #666;
     margin: 0.5rem 0 0;
+  }
+
+  /* Each category opens the archive filtered to it. */
+  .meta-sep {
+    margin: 0 0.45em;
+    color: #bbb;
+  }
+
+  .post-category {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .post-category:hover {
+    color: #111;
+    text-decoration: underline;
+    text-decoration-thickness: 0.05em;
+    text-underline-offset: 0.12em;
   }
 
   .post-tags {
