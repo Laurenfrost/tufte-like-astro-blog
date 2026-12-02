@@ -32,13 +32,15 @@ export default defineConfig({
       site: {
         title: '我的博客',
         tagline: '副标题',
-        nav: [{ href: '/', label: 'HOME' }, { href: '/about', label: 'ABOUT' }],
+        // icon 可选：home book link info（导航文字前的线条图标）
+        nav: [{ href: '/', label: 'HOME', icon: 'home' }, { href: '/about', label: 'ABOUT', icon: 'info' }],
+        home: { limit: 8 }, // 首页列出的最近文章数，0 为全部；其余由「更多文章」链到 /archive
         footer: {
           links: [
             { href: 'https://github.com/you', label: 'you', icon: 'github' },
             { href: 'mailto:me@example.com', label: 'me@example.com', icon: 'email' },
           ],
-          copyright: ['© 2026 我的博客.', '第二行'], // 数组的每一项各占一行，各带一个版权图标
+          copyright: ['2026 我的博客.', '第二行'], // 数组的每一项各占一行，各带一个版权图标（文字里不用再写 ©）
           copyrightIcon: 'cc', // 版权行图标：'copyright'（©，默认）或 'cc'
         },
         // footer.links 的 icon 可选：github email x linkedin instagram youtube
@@ -89,7 +91,7 @@ export const collections = {
 
 | 路由 | 内容 |
 |------|------|
-| `/` | 站点介绍（`site.home.intro`）+ 文章列表 |
+| `/` | 站点介绍（`site.home.intro`）+ 最近 `site.home.limit` 篇文章，末尾链到 `/archive` |
 | `/archive` | 按年份分组的归档；右侧栏是分类索引，`/archive?category=<名称>` 只列该分类（按需渲染） |
 | `/links` | 友链（`site.links`） |
 | `/posts/[...slug]` | 文章页 |

@@ -2,6 +2,8 @@ declare module 'virtual:astro-tufte/config' {
   export interface NavItem {
     href: string;
     label: string;
+    /** Line glyph set before the label. */
+    icon?: 'home' | 'book' | 'link' | 'info';
   }
 
   export interface LinkItem {
@@ -46,10 +48,11 @@ declare module 'virtual:astro-tufte/config' {
       /** Glyph before the copyright: '©' or the Creative Commons mark. */
       copyrightIcon: 'copyright' | 'cc';
     };
-    home: { intro: string[] };
+    home: { intro: string[]; limit: number };
     links: LinkItem[];
     text: {
       recentPosts: string;
+      morePosts: string;
       archiveTitle: string;
       archiveCount: string;
       archiveCategoryCount: string;

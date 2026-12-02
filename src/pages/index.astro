@@ -5,19 +5,23 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 const posts = await getCollection('posts', ({ data }) => !data.draft);
 const sortedPosts = posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+// `home.limit` caps the list (0 lists every post); the rest are a link away.
+const limit = site.home.limit;
+const recentPosts = limit > 0 ? sortedPosts.slice(0, limit) : sortedPosts;
+const hasMore = recentPosts.length < sortedPosts.length;
 ---
 
-<BaseLayout wide>
+<BaseLayout>
   {site.home.intro.length > 0 && (
     <section>
       {site.home.intro.map((paragraph) => <p>{paragraph}</p>)}
     </section>
   )}
 
-  <section>
+  <section class="recent-posts">
     <h2>{site.text.recentPosts}</h2>
     <ul class="post-list">
-      {sortedPosts.map((post) => (
+      {recentPosts.map((post) => (
         <li class="post-item">
           <a href={`/posts/${post.id}`} class="post-link">
             <span class="post-title">{post.data.title}</span>
@@ -35,6 +39,9 @@ const sortedPosts = posts.sort((a, b) => b.data.date.valueOf() - a.data.date.val
         </li>
       ))}
     </ul>
+    {hasMore && (
+      <p class="more-posts"><a href="/archive">{site.text.morePosts}</a></p>
+    )}
   </section>
 </BaseLayout>
 
@@ -47,48 +54,110 @@ const sortedPosts = posts.sort((a, b) => b.data.date.valueOf() - a.data.date.val
     margin-bottom: 1rem;
   }
 
+  /*
+   * The list, set the way tufte-css sets a page: titles and summaries in the
+   * text column, the date apart in a narrow column of its own, whitespace --
+   * not rules -- between entries. On wider screens the date column opens on
+   * the left, and the list reaches as far into the margin-note column on the
+   * right, so titles and summaries keep the measure of body text.
+   */
+  .recent-posts {
+    --date-column: 0px;
+  }
+
+  /* "Recent Posts" at tufte-css's h2 size, like the page titles (theme.css). */
+  .recent-posts h2 {
+    margin-top: 2.1rem;
+    margin-bottom: 1.6rem;
+    font-size: 2.2rem;
+    line-height: 1;
+  }
+
   .post-list {
     list-style: none;
     padding: 0;
-    margin: 0;
+    margin: 0 calc(-1 * var(--date-column)) 0 0;
   }
 
   .post-item {
-    margin-bottom: 1.5rem;
-    padding-bottom: 1.5rem;
-    border-bottom: 1px solid #eee;
-  }
-
-  .post-item:last-child {
-    border-bottom: none;
+    position: relative;
+    margin-bottom: 2.25rem;
+    padding-left: var(--date-column);
   }
 
   .post-link {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 1rem;
+    display: block;
     text-decoration: none;
   }
 
-  .post-link:hover .post-title {
+  .post-title {
+    font-size: 1.3rem;
+    line-height: 1.4;
     text-decoration: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 0.05em;
+    text-underline-offset: 0.12em;
+    transition: text-decoration-color 0.2s;
   }
 
-  .post-title {
-    font-size: 1.125rem;
+  .post-link:hover .post-title {
+    text-decoration-color: currentColor;
   }
 
   .post-date {
-    font-size: 0.875rem;
-    color: #666;
-    flex-shrink: 0;
+    display: block;
+    margin-top: 0.15rem;
+    font-size: 0.85rem;
+    color: #777;
   }
 
   .post-description {
-    font-size: 0.9rem;
-    color: #666;
-    margin-top: 0.5rem;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #444;
+    margin-top: 0.4rem;
     margin-bottom: 0;
+  }
+
+  /* Lines up with the post titles. */
+  .more-posts {
+    margin: 0;
+    padding-left: var(--date-column);
+  }
+
+  .more-posts a {
+    font-family: var(--font-serif-italic);
+    font-style: italic;
+    font-size: 1.1rem;
+    color: #41464b;
+    text-decoration-thickness: 0.05em;
+    text-underline-offset: 0.12em;
+  }
+
+  .more-posts a:hover {
+    color: #111;
+  }
+
+  @media (min-width: 768px) {
+    .recent-posts {
+      --date-column: 7.5rem;
+    }
+
+    /* The date moves into the left column, level with the title. */
+    .post-date {
+      position: absolute;
+      top: 0;
+      left: 0;
+      margin-top: 0;
+      /* One title line high, so the date sits on the title's line. */
+      line-height: calc(1.3rem * 1.4);
+      white-space: nowrap;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .recent-posts h2 {
+      font-size: 1.8rem;
+    }
   }
 </style>

@@ -6,6 +6,14 @@ interface Props {
 }
 
 const { currentPath = '' } = Astro.props;
+
+/** Glyphs for `nav[].icon`: line drawings on a 24-unit canvas. */
+const ICONS = {
+  home: 'M3.5 11 12 4l8.5 7 M5.5 9.5v10h13v-10 M10 19.5v-5h4v5',
+  book: 'M12 6.5C9.5 5 6.5 4.8 3.5 5.5v13c3-.7 6-.5 8.5 1 2.5-1.5 5.5-1.7 8.5-1v-13c-3-.7-6-.5-8.5 1z M12 6.5v13',
+  link: 'M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.3l-1 1 M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1',
+  info: 'M12 3.5a8.5 8.5 0 1 1 0 17 8.5 8.5 0 0 1 0-17z M12 11v5.5 M12 7.75v.01',
+};
 ---
 
 <header class="site-header">
@@ -21,6 +29,20 @@ const { currentPath = '' } = Astro.props;
             href={item.href}
             class:list={[{ active: currentPath === item.href }]}
           >
+            {item.icon && ICONS[item.icon] && (
+              <svg
+                class="nav-icon"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d={ICONS[item.icon]} />
+              </svg>
+            )}
             {item.label}
           </a>
         </li>
@@ -31,56 +53,76 @@ const { currentPath = '' } = Astro.props;
 <hr class="header-divider" />
 
 <style>
+  /* The masthead -- title, tagline, nav -- reads as one block. */
   .site-header {
-    padding: 2rem 0 1rem;
+    padding: 2.5rem 0 1rem;
   }
 
   .site-branding {
-    margin-bottom: 1rem;
+    margin-bottom: 0.75rem;
   }
 
   .site-title {
-    font-size: 2.5rem;
-    margin-top: 2rem;
-    margin-bottom: 1rem;
+    display: inline-block;
+    margin: 0;
+    font-size: 3rem;
+    line-height: 1.1;
+    letter-spacing: 0.01em;
+    color: #41464b;
+    text-decoration: none;
   }
 
   .site-title:hover {
-    text-decoration: none;
+    color: #111;
   }
 
   .site-description {
     font-family: var(--font-serif-italic);
-    margin: 0.5rem 0 0;
-    font-size: 1.5rem;
-    color: #555;
+    margin: 0.25rem 0 0;
+    font-size: 1.35rem;
+    color: #64696e;
     font-style: italic;
   }
 
+  /* Tracked capitals, each led by a small line glyph. */
   .site-nav ul {
     list-style: none;
     padding: 0;
     margin: 0;
     display: flex;
-    gap: 1.5rem;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.1rem;
   }
 
   .site-nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
     text-decoration: none;
-    color: #555;
-    font-size: 0.95rem;
+    color: #41464b;
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
     padding: 0.25rem 0;
     border-bottom: 1px solid transparent;
     transition: border-color 0.2s;
   }
 
   .site-nav a:hover {
+    color: #111;
     border-bottom-color: #555;
   }
 
   .site-nav a.active {
     color: #111;
     border-bottom-color: #111;
+  }
+
+  .nav-icon {
+    flex: none;
+    width: 1.05em;
+    height: 1.05em;
+    /* Nudge the glyph onto the capitals' optical centre. */
+    margin-top: -0.1em;
   }
 
   .header-divider {
@@ -91,20 +133,24 @@ const { currentPath = '' } = Astro.props;
 
   @media (max-width: 767px) {
     .site-header {
-      padding: 1.5rem 0 1rem;
+      padding: 1.75rem 0 1rem;
     }
 
     .site-title {
-      font-size: 1.5rem;
+      font-size: 2rem;
+    }
+
+    .site-description {
+      font-size: 1.1rem;
     }
 
     .site-nav ul {
-      gap: 1rem;
-      flex-wrap: wrap;
+      gap: 0.4rem 0.7rem;
     }
 
     .site-nav a {
-      font-size: 0.9rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.05em;
     }
   }
 </style>

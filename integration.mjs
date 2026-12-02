@@ -16,7 +16,7 @@ const PKG = '@laurenfrost/astro-tufte';
 const VIRTUAL_ID = 'virtual:astro-tufte/config';
 const RESOLVED_VIRTUAL_ID = '\0' + VIRTUAL_ID;
 
-/** @typedef {{ href: string, label: string }} NavItem */
+/** @typedef {{ href: string, label: string, icon?: 'home' | 'book' | 'link' | 'info' }} NavItem */
 /** @typedef {{ name: string, url: string, description?: string, dead?: boolean }} LinkItem */
 /**
  * @typedef {'github' | 'email' | 'x' | 'linkedin' | 'instagram' | 'youtube' | 'bilibili'
@@ -35,10 +35,10 @@ const DEFAULT_SITE = {
   favicon: '/favicon.svg',
   /** @type {NavItem[]} */
   nav: [
-    { href: '/', label: 'HOME' },
-    { href: '/archive', label: 'ARCHIVE' },
-    { href: '/links', label: 'FRIENDS' },
-    { href: '/about', label: 'ABOUT' },
+    { href: '/', label: 'HOME', icon: 'home' },
+    { href: '/archive', label: 'ARCHIVE', icon: 'book' },
+    { href: '/links', label: 'FRIENDS', icon: 'link' },
+    { href: '/about', label: 'ABOUT', icon: 'info' },
   ],
   footer: {
     /**
@@ -50,7 +50,8 @@ const DEFAULT_SITE = {
     /** Show the "built with Astro / inspired by Tufte CSS" line. */
     credit: true,
     /**
-     * Defaults to `© <year> <title>.` when empty. An array gives each entry
+     * Defaults to `<year> <title>.` when empty (the row's glyph supplies the
+     * ©, so leave it out of your own text too). An array gives each entry
      * a row of its own, each led by the copyright glyph.
      * @type {string | string[]}
      */
@@ -68,12 +69,16 @@ const DEFAULT_SITE = {
      * @type {string[]}
      */
     intro: [],
+    /** How many recent posts the home page lists; 0 lists them all. */
+    limit: 8,
   },
   /** @type {LinkItem[]} */
   links: [],
   /** UI strings; `{count}` is substituted where noted. */
   text: {
     recentPosts: 'Recent Posts',
+    /** Link under the home page's list to the full archive. */
+    morePosts: '更多文章',
     archiveTitle: '归档',
     archiveCount: '共 {count} 篇文章',
     /** Count line on /archive?category=…; `{category}` and `{count}` are substituted. */

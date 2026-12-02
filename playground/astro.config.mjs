@@ -32,7 +32,8 @@ export default defineConfig({
             { href: 'https://github.com/Laurenfrost/tufte-like-astro-blog', label: 'GitHub', icon: 'github' },
             { href: 'mailto:hello@example.com', label: 'hello@example.com', icon: 'email' },
           ],
-          copyright: ['Content licensed under CC BY 4.0.', '© 2026 Tufte Style Blog.'],
+          copyright: ['Content licensed under CC BY 4.0.', '2026 Tufte Style Blog.'],
+          copyrightIcon: 'cc',
         },
         text: {
           linksIntro: '这里是一些我喜欢的网站和朋友们的博客。',

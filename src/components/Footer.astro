@@ -3,7 +3,8 @@ import { site } from 'virtual:astro-tufte/config';
 
 const currentYear = new Date().getFullYear();
 const copyright = [site.footer.copyright].flat().filter(Boolean);
-if (copyright.length === 0) copyright.push(`© ${currentYear} ${site.title}.`);
+// No "©" in the text: the row's glyph already says it.
+if (copyright.length === 0) copyright.push(`${currentYear} ${site.title}.`);
 
 /**
  * Footer glyphs. Every footer row leads with one, hung in a fixed-width
@@ -168,11 +169,13 @@ const copyrightIcon = ICONS[site.footer.copyrightIcon] ?? ICONS.copyright;
     padding: 1.5rem 0 2rem;
     font-size: 0.85rem;
     line-height: 1.6;
-    color: #666;
+    letter-spacing: 0.02em;
+    color: #888;
   }
 
   .site-footer a {
-    color: #555;
+    color: #41464b;
+    text-decoration-color: #bbb;
   }
 
   .site-footer a:hover {
