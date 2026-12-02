@@ -341,8 +341,10 @@ npm run deploy         # astro build && wrangler deploy
 npm run sync:images    # rclone sync content/posts r2:blog-images/posts
 ```
 
-发版：主题仓库打 tag（`git tag v0.1.0 && git push --tags`），私有仓库把
-`"@laurenfrost/astro-tufte": "github:Laurenfrost/tufte-like-astro-blog#v0.1.0"` 的版本号改掉再 `npm install`。
+发版：主题仓库打 tag（`git tag v0.1.0 && git push --tags`），私有仓库用
+`npm i "@laurenfrost/astro-tufte@github:Laurenfrost/tufte-like-astro-blog#v0.1.0"` 重新安装——
+只改 `package.json` 里的 tag 再 `npm install`，npm 不会重新拉取 git 依赖。新版本加了 frontmatter
+字段时，私有仓库开发前要删掉 `.astro/data-store.json`，否则内容缓存读不到新字段。
 
 ## Key Files Reference
 

@@ -10,8 +10,19 @@ Tufte 风格的 Astro 主题：边注（sidenote）、旁注（margin note）、
 
 ```bash
 npm i astro @astrojs/cloudflare tailwindcss
-npm i github:Laurenfrost/tufte-like-astro-blog#v0.3.0
+npm i github:Laurenfrost/tufte-like-astro-blog#v0.5.0
 ```
+
+**升级**：只把 `package.json` 里的 tag 改掉再 `npm install`，npm 不会重新拉取 git 依赖，
+要带上包名重新安装一次：
+
+```bash
+npm i "@laurenfrost/astro-tufte@github:Laurenfrost/tufte-like-astro-blog#<新 tag>"
+```
+
+装完重启 `astro dev`（站点配置和依赖只在启动时读取）。如果新版本给文章加了 frontmatter 字段，
+开发时还要删掉 `.astro/data-store.json`：内容缓存按文件内容判断是否重读，察觉不到 schema 变了，
+新字段会一直读不到。
 
 ## 使用
 
@@ -85,6 +96,21 @@ export const collections = {
 
 然后把文章写在 `content/posts/<slug>/index.mdx`，图片与文章同目录。
 
+**文章 frontmatter**：
+
+| 字段 | 说明 |
+|------|------|
+| `title` | 标题（必填） |
+| `date` | 发布日期（必填） |
+| `subtitle` | 标题下的斜体副标题 |
+| `description` | 摘要，显示在首页列表里 |
+| `categories` | 分类：文章页日期后列出并链到归档页的分类筛选，也计入归档页右侧的分类索引 |
+| `tags` | 标签：文章页标题下显示为 `#标签` |
+| `ai` | AI 内容声明，写一句自己的说法，如 `本文的翻译使用了 AI 辅助，译文经作者校对。`，显示在标题下方 |
+| `toc` | `true` 时在正文上方渲染可折叠目录（h2–h3），不需要自己引入 `TableOfContents` |
+| `math` | `true` 时才加载 KaTeX 样式 |
+| `draft` | `true` 时不发布 |
+
 ## 主题提供什么
 
 **注入的路由**（每个都可以在 `routes` 里关掉，然后用自己的同名页面替代）：
@@ -93,17 +119,31 @@ export const collections = {
 |------|------|
 | `/` | 站点介绍（`site.home.intro`）+ 最近 `site.home.limit` 篇文章，末尾链到 `/archive` |
 | `/archive` | 按年份分组的归档；右侧栏是分类索引，`/archive?category=<名称>` 只列该分类（按需渲染） |
-| `/links` | 友链（`site.links`） |
-| `/posts/[...slug]` | 文章页 |
+| `/links` | 友链：标题、副标题、介绍取自 `site.text.linksTitle` / `linksSubtitle` / `linksIntro`，名单取自 `site.links`，用 `FriendLinks` 渲染 |
+| `/posts/[...slug]` | 文章页：标题、副标题、日期与分类、AI 声明、目录、正文 |
 
-`/about` 一律由你自己写——它本来就是个人内容：
+`/about` 一律由你自己写——它本来就是个人内容。页面自己的 `<h1>` 直接放进 `BaseLayout`，
+就会得到和归档、友链页一致的斜体标题；紧跟其后的 `<p class="page-subtitle">` 是斜体副标题；
+右侧的旁注栏照样可以放 `MarginFigure`、`MarginNote`：
 
 ```astro
 ---
 import BaseLayout from '@laurenfrost/astro-tufte/layouts/BaseLayout.astro';
+import MarginFigure from '@laurenfrost/astro-tufte/components/MarginFigure.astro';
 ---
-<BaseLayout title="关于" wide>…</BaseLayout>
+<BaseLayout title="About Me.">
+  <h1>About Me.</h1>
+  <p class="page-subtitle">关于我</p>
+  <div class="prose prose-lg max-w-none">
+    <MarginFigure id="portrait" src="/images/portrait.jpg" alt="…" caption="…" credit="…" />
+    <p>…</p>
+  </div>
+</BaseLayout>
 ```
+
+页面插图这类不属于某篇文章的图片放在 `public/` 里，作为静态资源随站点发布，不经过 R2。
+`BaseLayout` 的 `wide` 会去掉旁注栏、让正文占满全宽，适合不需要旁注的宽页面。
+`playground/src/pages/` 里有关于页和自定义友链页的完整示例。
 
 **MDX 组件**，在文章里按需引入：
 
@@ -118,12 +158,6 @@ import Figure from '@laurenfrost/astro-tufte/components/Figure.astro';
 `FriendLinks` 是 `/links` 页用的友链列表，也可以在自己的 MDX 页面里直接用：
 `<FriendLinks links={[{ name: '…', url: 'https://…' }]} />`。名字和地址排成两列，按给定的
 顺序列出；标了 `dead: true` 的站点仍留在原位，变灰、地址划掉、名字不再可点。
-
-文章 frontmatter 里写 `ai: 本文的翻译使用了 AI 辅助，译文经作者校对。` 这样一句自己的说法，
-就会在标题下方显示为 AI 内容声明；不写则不显示。
-
-文章 frontmatter 里写 `toc: true` 就会在正文上方渲染一个可折叠的目录（h2–h3），
-不需要自己引入 `TableOfContents`。
 
 **自动配置的 Markdown 流水线**：MDX、KaTeX（`math: true` 时才加载 CSS）、Shiki + 自定义 meta string
 （` ```go {wrap=true,lineno=true,hl_lines=["2-5"],linenostart=199} `）、图片路径改写。
